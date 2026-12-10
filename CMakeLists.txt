@@ -53,14 +53,14 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(Eigen3)
 
 # The library: everything reusable lives here.
-add_library(fdyn src/vec3.cpp)
+add_library(fdyn src/quaternion.cpp)
 add_library(fdyn::fdyn ALIAS fdyn)
 target_include_directories(fdyn PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 fdyn_configure_target(fdyn)
 target_link_libraries(fdyn PUBLIC Eigen3::Eigen)
 
 # Executables are thin; they only call the library.
-add_subdirectory(apps/demo)
+# add_subdirectory(apps/demo)
 
 if(FDYN_BUILD_TESTS)
   enable_testing()
