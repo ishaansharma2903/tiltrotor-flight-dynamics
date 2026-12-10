@@ -52,6 +52,10 @@ FetchContent_Declare(
 
 FetchContent_MakeAvailable(Eigen3)
 
+# Treat Eigen's headers as system headers so its own warnings don't hit -Werror.
+get_target_property(_eigen_inc eigen INTERFACE_INCLUDE_DIRECTORIES)
+set_target_properties(eigen PROPERTIES INTERFACE_SYSTEM_INCLUDE_DIRECTORIES "${_eigen_inc}")
+
 # The library: everything reusable lives here.
 add_library(fdyn src/quaternion.cpp)
 add_library(fdyn::fdyn ALIAS fdyn)
