@@ -13,7 +13,7 @@ set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
 include(GoogleTest)
 
-add_executable(fdyn_tests unit/vec3_test.cpp)
+add_executable(fdyn_tests unit/quaternion_test.cpp)
 target_link_libraries(fdyn_tests PRIVATE fdyn::fdyn GTest::gtest_main)
 fdyn_configure_target(fdyn_tests)
 gtest_discover_tests(fdyn_tests)
