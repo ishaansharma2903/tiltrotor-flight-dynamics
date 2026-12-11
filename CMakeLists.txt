@@ -57,7 +57,7 @@ get_target_property(_eigen_inc eigen INTERFACE_INCLUDE_DIRECTORIES)
 set_target_properties(eigen PROPERTIES INTERFACE_SYSTEM_INCLUDE_DIRECTORIES "${_eigen_inc}")
 
 # The library: everything reusable lives here.
-add_library(fdyn src/quaternion.cpp)
+add_library(fdyn src/quaternion.cpp src/state.cpp)
 add_library(fdyn::fdyn ALIAS fdyn)
 target_include_directories(fdyn PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 fdyn_configure_target(fdyn)

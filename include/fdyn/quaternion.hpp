@@ -28,8 +28,8 @@ using QuaternionDerivative = Eigen::Vector4d;
  * @return Time derivative of q_nb, represented as a four-element vector
  *         with scalar-first ordering (w, x, y, z).
  */
-QuaternionDerivative body_rates_to_quat_derivative(const Quaternion &q_nb,
-                                                   const Eigen::Vector3d &omega_b);
+[[nodiscard]] QuaternionDerivative body_rates_to_quat_derivative(const Quaternion &q_nb,
+                                                                 const Eigen::Vector3d &omega_b);
 
 /**
  * @brief Transforms a vector from body-frame coordinates to navigation-frame coordinates.
@@ -43,7 +43,8 @@ QuaternionDerivative body_rates_to_quat_derivative(const Quaternion &q_nb,
  *
  * @pre q_nb must be normalized.
  */
-Eigen::Vector3d rotate_body_to_navigation(const Quaternion &q_nb, const Eigen::Vector3d &v_b);
+[[nodiscard]] Eigen::Vector3d rotate_body_to_navigation(const Quaternion &q_nb,
+                                                        const Eigen::Vector3d &v_b);
 
 /**
  * @brief Transforms a vector from navigation-frame coordinates to body-frame coordinates.
@@ -57,6 +58,7 @@ Eigen::Vector3d rotate_body_to_navigation(const Quaternion &q_nb, const Eigen::V
  *
  * @pre q_nb must be normalized.
  */
-Eigen::Vector3d rotate_navigation_to_body(const Quaternion &q_nb, const Eigen::Vector3d &v_n);
+[[nodiscard]] Eigen::Vector3d rotate_navigation_to_body(const Quaternion &q_nb,
+                                                        const Eigen::Vector3d &v_n);
 
 }  // namespace fdyn
