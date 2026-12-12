@@ -17,7 +17,7 @@ add_library(fdyn_test_utils INTERFACE)
 target_include_directories(fdyn_test_utils INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/common)
 target_link_libraries(fdyn_test_utils INTERFACE fdyn::fdyn)
 
-add_executable(fdyn_tests unit/quaternion_test.cpp)
+add_executable(fdyn_tests unit/quaternion_test.cpp unit/state_test.cpp)
 target_link_libraries(fdyn_tests PRIVATE fdyn_test_utils fdyn::fdyn GTest::gtest_main)
 fdyn_configure_target(fdyn_tests)
 gtest_discover_tests(fdyn_tests)

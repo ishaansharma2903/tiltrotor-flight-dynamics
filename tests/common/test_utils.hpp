@@ -47,4 +47,7 @@ inline StateVector RandomStateVector(std::mt19937& rng) {
   return state;
 }
 
+// (w, x, y, z) of a quaternion as a vector. Eigen's coeffs() is (x, y, z, w).
+inline Eigen::Vector4d Wxyz(const Quaternion& q) { return {q.w(), q.x(), q.y(), q.z()}; }
+
 }  // namespace fdyn::test_utils
