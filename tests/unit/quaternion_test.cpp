@@ -10,6 +10,8 @@
 #include <string>
 #include <vector>
 
+#include "test_utils.hpp"
+
 // Conventions under test (see fdyn/quaternion.hpp):
 //   - Hamilton product; Quaternion = Eigen::Quaterniond, constructed as (w, x, y, z).
 //   - q_nb rotates body -> navigation; omega is body rate relative to navigation, in the body
@@ -17,40 +19,10 @@
 //   - QuaternionDerivative is a Vector4d in (w, x, y, z) order. Index it with d(0)..d(3);
 
 namespace fdyn {
+using test_utils::kPi;
+using test_utils::kTol;
+
 namespace {
-
-constexpr double kTol = 1e-12;
-constexpr double kPi = 3.14159265358979323846;
-
-// ---------- Helpers ----------
-
-Quaternion RandomUnitQuat(std::mt19937& rng) {
-  std::normal_distribution<double> dist(0.0, 1.0);
-  Eigen::Vector4d vec;
-  for (int i = 0; i < 4; i++) {
-    vec(i) = dist(rng);
-  }
-  Quaternion q(vec(0), vec(1), vec(2),
-               vec(3));  // (w, x, y, z); order is arbitrary for i.i.d. samples
-  q.normalize();
-  return q;
-}
-
-Eigen::Vector3d RandomVec3(std::mt19937& rng) {
-  std::normal_distribution<double> dist(0.0, 1.0);
-  Eigen::Vector3d vec;
-  for (int i = 0; i < 3; i++) {
-    vec(i) = dist(rng);
-  }
-  return vec;
-}
-
-// Cross-product matrix [w]x.
-Eigen::Matrix3d Skew(const Eigen::Vector3d& w) {
-  Eigen::Matrix3d m;
-  m << 0.0, -w.z(), w.y(), w.z(), 0.0, -w.x(), -w.y(), w.x(), 0.0;
-  return m;
-}
 
 // Fixture data for the parameterized rotation tests.
 struct RotationCase {
@@ -86,14 +58,14 @@ std::vector<RotationCase> RotationCases() {
   // Random attitudes with random vectors (separate statements keep the draw order explicit).
   std::mt19937 rng(12345);
   for (int i = 0; i < 20; ++i) {
-    const Quaternion q = RandomUnitQuat(rng);
-    const Eigen::Vector3d v = RandomVec3(rng);
+    const Quaternion q = test_utils::RandomUnitQuat(rng);
+    const Eigen::Vector3d v = test_utils::RandomVec3(rng);
     cases.push_back({q, v});
   }
 
   // Vector edge cases against one random attitude: zero, large, tiny.
-  const Quaternion q = RandomUnitQuat(rng);
-  const Eigen::Vector3d r = RandomVec3(rng);
+  const Quaternion q = test_utils::RandomUnitQuat(rng);
+  const Eigen::Vector3d r = test_utils::RandomVec3(rng);
   cases.push_back({q, Eigen::Vector3d::Zero()});
   cases.push_back({q, 1e3 * r});
   cases.push_back({q, 1e-6 * r});
@@ -190,7 +162,7 @@ TEST(QuaternionRotationTest, CyclicPermutationAboutDiagonal) {
 TEST(QuaternionRotationTest, RotationMatrixIsProperOrthogonal) {
   std::mt19937 rng(2024);
   for (int i = 0; i < 100; ++i) {
-    const Eigen::Matrix3d m = RandomUnitQuat(rng).toRotationMatrix();
+    const Eigen::Matrix3d m = test_utils::RandomUnitQuat(rng).toRotationMatrix();
     EXPECT_LT((m.transpose() * m - Eigen::Matrix3d::Identity()).norm(), kTol);
     EXPECT_LT(std::abs(m.determinant() - 1.0), kTol);
   }
@@ -321,7 +293,7 @@ TEST(QuaternionDerivativeTest, DerivativeConsistentWithRotationMatrixKinematics)
     const Eigen::Vector4d q1_wxyz = q0_wxyz + dt * body_rates_to_quat_derivative(q0, omega);
     Quaternion q1(q1_wxyz(0), q1_wxyz(1), q1_wxyz(2), q1_wxyz(3));
     q1.normalize();
-    const Eigen::Matrix3d r_expected = r0 + r0 * Skew(omega) * dt;
+    const Eigen::Matrix3d r_expected = r0 + r0 * test_utils::Skew(omega) * dt;
     return (q1.toRotationMatrix() - r_expected).norm();
   };
 
