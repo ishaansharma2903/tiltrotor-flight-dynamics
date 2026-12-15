@@ -1,4 +1,4 @@
-#include "fdyn/state.hpp"
+#include "fdyn/core/state.hpp"
 
 namespace fdyn {
 StateVector pack_state(const RigidBodyState &state) {

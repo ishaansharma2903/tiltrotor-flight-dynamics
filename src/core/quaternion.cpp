@@ -1,4 +1,4 @@
-#include "fdyn/quaternion.hpp"
+#include "fdyn/core/quaternion.hpp"
 
 namespace fdyn {
 QuaternionDerivative body_rates_to_quat_derivative(const Quaternion &q_nb,

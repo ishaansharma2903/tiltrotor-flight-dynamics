@@ -1,4 +1,4 @@
-#include "fdyn/quaternion.hpp"
+#include "fdyn/core/quaternion.hpp"
 
 #include <gtest/gtest.h>
 
