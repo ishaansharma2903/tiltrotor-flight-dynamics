@@ -1,4 +1,4 @@
-#include "fdyn/state.hpp"
+#include "fdyn/core/state.hpp"
 
 #include <gtest/gtest.h>
 

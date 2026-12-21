@@ -2,7 +2,7 @@
 
 #include <Eigen/Core>
 
-#include "fdyn/quaternion.hpp"
+#include "fdyn/core/quaternion.hpp"
 
 /**
  * \file state.hpp

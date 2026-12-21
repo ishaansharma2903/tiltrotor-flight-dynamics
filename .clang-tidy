@@ -6,5 +6,7 @@ Checks: >
   -modernize-use-trailing-return-type,
   -readability-magic-numbers,
   -readability-identifier-length
+CheckOptions:
+  readability-function-cognitive-complexity.IgnoreMacros: 'true'
 WarningsAsErrors: ''
 HeaderFilterRegex: 'include/.*'
