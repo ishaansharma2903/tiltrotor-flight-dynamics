@@ -10,6 +10,10 @@ StateDerivative compute_rigid_body_derivative(const RigidBodyState& state,
                                               const Eigen::Vector3d& gravity_n) {
   const Eigen::Vector3d& v_b = state.velocity_b;
   const Quaternion& q_nb = state.q_nb;
+
+  // RK4 stage quaternions are not exactly unit length: rotate with a
+  // normalized copy, but differentiate the original (q_dot is linear in q).
+  const Quaternion q_unit = q_nb.normalized();
   const Eigen::Vector3d& omega_b = state.omega_b;
 
   const Eigen::Vector3d& force_b = body_wrench.force_b;
@@ -19,10 +23,10 @@ StateDerivative compute_rigid_body_derivative(const RigidBodyState& state,
   const Eigen::Matrix3d& inertia_b = mass_properties.inertia_b();
   const Eigen::Matrix3d& inertia_inverse_b = mass_properties.inertia_inverse_b();
 
-  const Eigen::Vector3d position_dot_n = rotate_body_to_navigation(q_nb, v_b);
+  const Eigen::Vector3d position_dot_n = rotate_body_to_navigation(q_unit, v_b);
 
   const Eigen::Vector3d velocity_dot_b =
-      force_b / mass + rotate_navigation_to_body(q_nb, gravity_n) - omega_b.cross(v_b);
+      force_b / mass + rotate_navigation_to_body(q_unit, gravity_n) - omega_b.cross(v_b);
 
   const QuaternionDerivative q_dot_nb = body_rates_to_quat_derivative(q_nb, omega_b);
 
