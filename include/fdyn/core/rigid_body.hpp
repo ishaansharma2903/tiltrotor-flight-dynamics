@@ -67,8 +67,9 @@ namespace fdyn {
  *         - Quaternion derivative [1/s].
  *         - Angular acceleration [rad/s^2].
  *
- * @pre The attitude quaternion must be normalized within numerical precision.
- * @pre All state, wrench and gravity components must be finite.
+ * @pre The attitude quaternion must be finite and nonzero; it need not be
+ *      normalized.
+ * @pre All state, force, moment and gravity components must be finite.
  *
  * @note This function calculates instantaneous state derivatives.
  *       It performs no numerical integration or quaternion normalization.

@@ -17,7 +17,23 @@ add_library(fdyn_test_utils INTERFACE)
 target_include_directories(fdyn_test_utils INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/common)
 target_link_libraries(fdyn_test_utils INTERFACE fdyn::fdyn)
 
-add_executable(fdyn_tests unit/core/quaternion_test.cpp unit/core/state_test.cpp unit/core/mass_properties_test.cpp unit/core/rigid_body_test.cpp unit/core/integrator_test.cpp unit/core/propagator_test.cpp)
-target_link_libraries(fdyn_tests PRIVATE fdyn_test_utils fdyn::fdyn GTest::gtest_main)
-fdyn_configure_target(fdyn_tests)
-gtest_discover_tests(fdyn_tests)
+# Unit tests
+add_executable(fdyn_unit_tests
+  unit/core/quaternion_test.cpp
+  unit/core/state_test.cpp
+  unit/core/mass_properties_test.cpp
+  unit/core/rigid_body_test.cpp
+  unit/core/integrator_test.cpp
+  unit/core/propagator_test.cpp
+)
+target_link_libraries(fdyn_unit_tests PRIVATE fdyn_test_utils GTest::gtest_main)
+fdyn_configure_target(fdyn_unit_tests)
+gtest_discover_tests(fdyn_unit_tests PROPERTIES LABELS unit)
+
+# Integration tests
+add_executable(fdyn_integration_tests
+  integration/core/rigid_body_rk4_test.cpp
+)
+target_link_libraries(fdyn_integration_tests PRIVATE fdyn_test_utils fdyn::fdyn GTest::gtest_main)
+fdyn_configure_target(fdyn_integration_tests)
+gtest_discover_tests(fdyn_integration_tests PROPERTIES LABELS integration)
