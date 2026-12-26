@@ -4,6 +4,8 @@
 
 #include <Eigen/Core>
 #include <cmath>
+#include <sstream>
+#include <string>
 #include <vector>
 
 #include "fdyn/core/state.hpp"
@@ -14,6 +16,12 @@ namespace {
 using Scalar = Eigen::Matrix<double, 1, 1>;
 
 Scalar Growth(double /*time*/, const Scalar& y) { return y; }
+
+std::string Scientific(double value) {
+  std::ostringstream out;
+  out << std::scientific << value;
+  return out.str();
+}
 
 // One step of y' = y is the Taylor series of exp(h) through h^4.
 TEST(Integrator, MatchesFourthOrderTaylorSeries) {
@@ -82,6 +90,9 @@ TEST(Integrator, HalvingTimeStepReducesGlobalErrorByFourthOrder) {
   ASSERT_GT(fine_error, 0.0);
   ASSERT_GT(coarse_error, fine_error);
   const double order = std::log2(coarse_error / fine_error);
+  RecordProperty("coarse_error", Scientific(coarse_error));
+  RecordProperty("fine_error", Scientific(fine_error));
+  RecordProperty("order", Scientific(order));
   EXPECT_NEAR(order, 4.0, 0.1);
 }
 

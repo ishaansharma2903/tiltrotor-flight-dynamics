@@ -5,6 +5,8 @@
 #include <algorithm>
 #include <cmath>
 #include <limits>
+#include <sstream>
+#include <string>
 
 #include "fdyn/core/body_wrench.hpp"
 #include "fdyn/core/mass_properties.hpp"
@@ -34,6 +36,12 @@ RigidBodyState SpinningState() {
 PropagationResult Step(const RigidBodyState& s, const BodyWrench& w = {},
                        const Eigen::Vector3d& g = kGravityN, double dt = 0.01) {
   return propagate_rigid_body(s, Mass(), w, g, dt);
+}
+
+std::string Scientific(double value) {
+  std::ostringstream out;
+  out << std::scientific << value;
+  return out.str();
 }
 
 TEST(Propagator, SpinningFreeFallMatchesAnalyticPosition) {
@@ -222,6 +230,9 @@ TEST(Propagator, ConservesInvariantsOverTenThousandSteps) {
   EXPECT_NEAR(energy(end), energy(start), 1e-8);
   EXPECT_LT((momentum_n(end) - momentum_n(start)).norm(), 1e-8);
   EXPECT_LT(max_norm_error, 1e-9);
+  RecordProperty("energy_drift", Scientific(std::abs(energy(end) - energy(start))));
+  RecordProperty("momentum_drift", Scientific((momentum_n(end) - momentum_n(start)).norm()));
+  RecordProperty("max_norm_error", Scientific(max_norm_error));
 }
 
 }  // namespace
