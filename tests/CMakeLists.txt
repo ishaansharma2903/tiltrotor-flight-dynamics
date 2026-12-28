@@ -25,6 +25,7 @@ add_executable(fdyn_unit_tests
   unit/core/rigid_body_test.cpp
   unit/core/integrator_test.cpp
   unit/core/propagator_test.cpp
+  unit/vehicle/aircraft_test.cpp
 )
 target_link_libraries(fdyn_unit_tests PRIVATE fdyn_test_utils GTest::gtest_main)
 fdyn_configure_target(fdyn_unit_tests)

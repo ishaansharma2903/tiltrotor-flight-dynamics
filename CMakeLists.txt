@@ -63,6 +63,7 @@ add_library(fdyn
   src/core/mass_properties.cpp
   src/core/rigid_body.cpp
   src/core/propagator.cpp
+  src/vehicle/aircraft.cpp
 )
 
 add_library(fdyn::fdyn ALIAS fdyn)
