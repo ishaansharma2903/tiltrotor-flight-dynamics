@@ -1,7 +1,15 @@
 #include "fdyn/vehicle/aircraft.hpp"
 
+#include <Eigen/Core>
+#include <memory>
 #include <stdexcept>
 #include <utility>
+
+#include "fdyn/core/body_wrench.hpp"
+#include "fdyn/core/mass_properties.hpp"
+#include "fdyn/core/state.hpp"
+#include "fdyn/models/control_input.hpp"
+#include "fdyn/models/wrench_component.hpp"
 
 namespace fdyn {
 

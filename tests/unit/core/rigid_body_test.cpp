@@ -2,8 +2,13 @@
 
 #include <gtest/gtest.h>
 
+#include <Eigen/Core>
 #include <cmath>
 
+#include "fdyn/core/body_wrench.hpp"
+#include "fdyn/core/mass_properties.hpp"
+#include "fdyn/core/quaternion.hpp"
+#include "fdyn/core/state.hpp"
 #include "test_utils.hpp"
 
 namespace fdyn {

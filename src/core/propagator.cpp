@@ -1,5 +1,6 @@
 #include "fdyn/core/propagator.hpp"
 
+#include <Eigen/Core>
 #include <cmath>
 
 #include "fdyn/core/body_wrench.hpp"

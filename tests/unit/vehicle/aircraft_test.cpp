@@ -2,10 +2,15 @@
 
 #include <gtest/gtest.h>
 
+#include <Eigen/Core>
 #include <memory>
 #include <stdexcept>
 
 #include "fake_components.hpp"
+#include "fdyn/core/body_wrench.hpp"
+#include "fdyn/core/mass_properties.hpp"
+#include "fdyn/core/state.hpp"
+#include "fdyn/models/control_input.hpp"
 
 namespace fdyn {
 namespace {

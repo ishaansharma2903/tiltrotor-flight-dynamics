@@ -2,6 +2,8 @@
 
 #include <Eigen/Core>
 
+#include "fdyn/core/state.hpp"
+#include "fdyn/models/control_input.hpp"
 #include "fdyn/models/wrench_component.hpp"
 
 namespace fdyn {

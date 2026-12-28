@@ -3,6 +3,7 @@
 #include <Eigen/Core>
 #include <random>
 
+#include "fdyn/core/quaternion.hpp"
 #include "fdyn/core/state.hpp"
 
 namespace fdyn::test_utils {

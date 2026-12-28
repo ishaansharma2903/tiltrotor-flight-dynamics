@@ -1,6 +1,11 @@
 #include "fdyn/core/rigid_body.hpp"
 
+#include <Eigen/Core>
+
+#include "fdyn/core/body_wrench.hpp"
+#include "fdyn/core/mass_properties.hpp"
 #include "fdyn/core/quaternion.hpp"
+#include "fdyn/core/state.hpp"
 
 namespace fdyn {
 
