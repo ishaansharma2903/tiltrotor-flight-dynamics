@@ -7,7 +7,7 @@ code under test. Run the Debug test suite with:
 ctest --test-dir build/debug --output-on-failure
 ```
 
-Results measured at commit `5a4cb81` with clang++ 14.0.0 (Ubuntu), Debug build.
+Results measured at commit `99f3503` with clang++ 14.0.0 (Ubuntu), Debug build.
 
 ## Requirements
 
@@ -17,6 +17,8 @@ Results measured at commit `5a4cb81` with clang++ 14.0.0 (Ubuntu), Debug build.
 | FDM-002 | RK4 shows fourth-order convergence | `integrator_test`: `HalvingTimeStepReducesGlobalErrorByFourthOrder` | Pass |
 | FDM-003 | Torque-free tumble conserves energy and inertial angular momentum, with drift shrinking at the expected order | `rigid_body_rk4_test`: `TorqueFreeBodyConvergesAtFourthOrder`; `propagator_test`: `ConservesInvariantsOverTenThousandSteps` | Pass |
 | MDL-001 | Mass properties reject invalid input and accept boundary cases | `mass_properties_test` | Pass |
+| VEH-001 | Aircraft sums component wrenches and rejects null components | `aircraft_test` | Pass |
+| VEH-002 | An empty aircraft in free fall matches the analytic solution | `aircraft_free_fall_test`: `EmptyAircraftMatchesAnalyticalSolution` | Pass |
 
 ## FDM-001: analytic propagation
 
@@ -95,9 +97,28 @@ non-positive-definite inertia; principal moments that violate the triangle
 inequality. Relative tolerances: symmetry 1e-9, triangle inequality 1e-9,
 positive definiteness 1e-12.
 
+Accepted boundary cases include equality in the principal-moment
+triangle inequality. For example, principal moments satisfying
+`I1 + I2 = I3` are accepted (subject to the configured numerical
+tolerance).
+
+## VEH: aircraft assembly
+
+VEH-001 uses fake components with fixed wrenches, compared against hand
+sums. An aircraft with no components returns a zero wrench.
+
+VEH-002: empty aircraft, mass 2 kg, identity inertia, at rest with identity
+attitude, 100 steps of 0.01 s, gravity (0, 0, 9.81) m/s².
+
+| Quantity | Reference | Tolerance |
+|----------|-----------|-----------|
+| Position | (0, 0, 4.905) m | 1e-9 m |
+| Velocity | (0, 0, 9.81) m/s | 1e-9 m/s |
+
 ## Limitations
 
 - `kSuccess` from the propagator does not imply accuracy. The caller must
   choose a time step suited to the body rates.
-- The applied wrench is held constant over each step.
+- The applied wrench is held constant over each step, which generally limits
+  accuracy to first order for state- or time-dependent loads.
 - No comparison against flight data or an external simulator.

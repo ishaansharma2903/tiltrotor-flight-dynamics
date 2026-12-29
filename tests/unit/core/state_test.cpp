@@ -5,6 +5,7 @@
 #include <cmath>
 #include <random>
 
+#include "fdyn/core/quaternion.hpp"
 #include "test_utils.hpp"
 
 // General rules for this file:
