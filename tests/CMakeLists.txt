@@ -34,6 +34,7 @@ gtest_discover_tests(fdyn_unit_tests PROPERTIES LABELS unit)
 # Integration tests
 add_executable(fdyn_integration_tests
   integration/core/rigid_body_rk4_test.cpp
+  integration/vehicle/aircraft_free_fall_test.cpp
 )
 target_link_libraries(fdyn_integration_tests PRIVATE fdyn_test_utils fdyn::fdyn GTest::gtest_main)
 fdyn_configure_target(fdyn_integration_tests)
